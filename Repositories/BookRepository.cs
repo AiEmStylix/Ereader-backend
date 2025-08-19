@@ -26,6 +26,11 @@ public class BookRepository : IBookRepository
         return book;
     }
 
+    public async Task<BookModel?> GetByIdIncludeDeleted(int id)
+    {
+        return await _context.Books.FindAsync(id);
+    }
+
     public async Task<BookModel> AddAsync(BookModel model)
     {
         await _context.Books.AddAsync(model);
